@@ -564,13 +564,14 @@ function title(){
  <div class="abs" style="left:${X(158)}px;top:92px;width:340px"><h1 style="font-size:58px;line-height:.92;font-weight:800;color:#fff;-webkit-text-stroke:10px #2b2350;paint-order:stroke fill">Dakota's Tiny Town</h1><button class="btn pulse" id="play" style="margin-top:20px;font-size:28px;padding:10px 46px">Play</button></div><button class="act abs" id="grown" style="right:14px;bottom:12px">Grown-ups</button>`;
  $('#grown').onclick=()=>{snd.tap();moveSave()};
  $('#play').onclick=()=>{snd.win();
-  try{if(matchMedia('(pointer:coarse)').matches&&document.fullscreenEnabled)document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screenLock()).catch(()=>{})}catch(e){}
+  // The installed app is already full screen. Asking again only brings up the browser's message, and the bar comes back when it ends
+  if(INSTALLED)screenLock();else fillScreen();
   town()};
 }
 // Grown-ups: carry her progress to another phone or to the installed app
 function moveSave(){
  save();const code='TOWN1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S)))),box='width:470px;height:92px;border-radius:12px;border:3px solid #2b2350;padding:8px;font:600 16px/1.2 monospace;user-select:text;-webkit-user-select:text;touch-action:auto;resize:none;display:block;margin:10px auto';
- const menu=()=>{popup('<h2>Move her progress</h2><p style="font-size:18px;margin:8px auto 14px;max-width:430px">Copy the code from the old game, then load it in the new one.</p><div class="row" style="justify-content:center"><button class="btn" id="mc">Copy code</button><button class="btn" id="ml">Load code</button><button class="btn alt" id="mx">Close</button></div>');$('#mx').onclick=()=>{snd.tap();shut()};$('#mc').onclick=out;$('#ml').onclick=inn};
+ const menu=()=>{popup('<h2>Move her progress</h2><p style="font-size:18px;margin:8px auto 14px;max-width:430px">Copy the code from the old game, then load it in the new one.</p><div class="row" style="justify-content:center"><button class="btn" id="mc">Copy code</button><button class="btn" id="ml">Load code</button><button class="btn alt" id="mx">Close</button></div>'+(document.fullscreenEnabled&&!document.fullscreenElement?'<button class="act" id="mf" style="margin-top:14px">Hide the phone\'s top bar</button>':''));if($('#mf'))$('#mf').onclick=()=>{snd.tap();shut();fillScreen()};$('#mx').onclick=()=>{snd.tap();shut()};$('#mc').onclick=out;$('#ml').onclick=inn};
  const out=()=>{popup(`<h2>Copy this code</h2><textarea id="mt" readonly aria-label="Progress code" style="${box}">${code}</textarea><div class="row" style="justify-content:center"><button class="btn" id="mg">Copy</button><button class="btn alt" id="mb">Back</button></div>`);const t=$('#mt');$('#mb').onclick=menu;
   $('#mg').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,code.length);try{ok=document.execCommand('copy')}catch(e){}}toast(ok?'Copied! Send it to the other phone':'Hold on the code, then choose Copy',2600)}};
  const inn=()=>{popup(`<h2>Load a code</h2><textarea id="mt" aria-label="Paste the progress code" placeholder="Paste the code here" autocapitalize="off" autocomplete="off" spellcheck="false" style="${box}"></textarea><div class="row" style="justify-content:center"><button class="btn alt" id="mp">Paste</button><button class="btn" id="mo">Load</button><button class="btn alt" id="mb">Back</button></div>`);const t=$('#mt');$('#mb').onclick=menu;
@@ -581,6 +582,8 @@ function moveSave(){
    $('#my').onclick=()=>{S=fresh();delete S.rooms;shut();start(d);snd.win();toast('Her town is ready!')}}};
  menu();
 }
+const INSTALLED=matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement;
+const fillScreen=()=>{try{if(matchMedia('(pointer:coarse)').matches&&document.fullscreenEnabled)document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screenLock()).catch(()=>{})}catch(e){}};
 const screenLock=()=>{try{window.screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
 
 /* ============ DAKOTA IN ACTION ============ */
