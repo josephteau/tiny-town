@@ -1,0 +1,20 @@
+{
+  "id": "/tiny-town/",
+  "name": "Dakota's Tiny Town",
+  "short_name": "Tiny Town",
+  "description": "Dakota's own little town to play in.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#7fd3e6",
+  "theme_color": "#7fd3e6",
+  "lang": "en-NZ",
+  "categories": ["games", "kids"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
