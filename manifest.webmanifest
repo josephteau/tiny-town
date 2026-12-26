@@ -1,8 +1,8 @@
 {
   "id": "/tiny-town/",
-  "name": "Dakota's Tiny Town",
+  "name": "Tiny Town",
   "short_name": "Tiny Town",
-  "description": "Dakota's own little town to play in.",
+  "description": "Your own little town to play in.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
