@@ -1,6 +1,6 @@
-const VERSION='6f130534f8';
+const VERSION='e4c81e0b46';
 const APP='town-'+VERSION,FONTS='town-fonts';
-const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const FILES=['./','manifest.webmanifest','town-icon-192.png','town-icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('town-')&&n!==APP&&n!==FONTS).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
