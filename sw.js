@@ -1,4 +1,4 @@
-const VERSION='e4c81e0b46';
+const VERSION='ec99fe8f63';
 const APP='town-'+VERSION,FONTS='town-fonts';
 const FILES=['./','manifest.webmanifest','town-icon-192.png','town-icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
@@ -18,5 +18,6 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(q).then(h=>h||fetch(q).then(r=>{const c=r.clone();e.waitUntil(caches.open(FONTS).then(k=>k.put(q,c)));return r})));
     return;
   }
+  if(u.pathname.endsWith('sw.js'))return;
   if(u.origin===location.origin)e.respondWith(caches.match(q).then(h=>h||fetch(q)));
 });
