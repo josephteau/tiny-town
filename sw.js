@@ -1,4 +1,4 @@
-const VERSION='0a0af6f381';
+const VERSION='b298f30ca4';
 const APP='town-'+VERSION,FONTS='town-fonts';
 const FILES=['./','manifest.webmanifest','town-icon-192.png','town-icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(APP).then(c=>Promise.all(FILES.map(f=>fetch(f+'?v='+VERSION,{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return c.put(f,r)})))).then(()=>self.skipWaiting())));
